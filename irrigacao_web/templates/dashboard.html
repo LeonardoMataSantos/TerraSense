@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel — TerraSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+    <script>
+        (function () {
+            var salvo = localStorage.getItem('terrasense-tema');
+            if (salvo) document.documentElement.setAttribute('data-theme', salvo);
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="topo-dashboard">
+        <div class="container">
+            <a href="{{ url_for('home') }}" class="marca">
+                <img class="selo-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="TerraSense">
+                TerraSense
+            </a>
+
+            <div class="usuario">
+                <span id="pillStatus" class="pill-status"><span class="ponto"></span> Conectando...</span>
+                <span>Olá, {{ usuario }}</span>
+                <button class="btn-tema" id="btnTema" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+                <a href="{{ url_for('logout') }}" class="btn btn-secundario">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="dash-cabecalho">
+            <h1>Painel de monitoramento</h1>
+            <p>Dados da área monitorada em tempo real, atualizados automaticamente a cada 2 segundos.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="rotulo"> Temperatura</div>
+                <div class="valor" id="temperatura">--°C</div>
+                <div class="legenda">Sensor DHT11</div>
+            </div>
+
+            <div class="card">
+                <div class="rotulo"> Umidade do solo</div>
+                <div class="valor" id="solo">--%</div>
+                <div class="legenda" id="soloLegenda">Sensor de solo</div>
+            </div>
+
+            <div class="card">
+                <div class="rotulo"> Bomba</div>
+                <div class="valor" id="bomba">--</div>
+                <div class="legenda" id="modoLegenda">Modo: --</div>
+            </div>
+
+            <div class="card">
+                <div class="rotulo"> Conexão do dispositivo</div>
+                <div class="valor" id="status">Aguardando...</div>
+                <div class="legenda">Última leitura recebida</div>
+            </div>
+
+            <div class="card">
+                <div class="rotulo"> Tempo de irrigação</div>
+                <div class="valor" id="tempoIrrigando">--</div>
+                <div class="legenda">Total acumulado com a bomba ligada</div>
+            </div>
+
+        </div>
+
+        <div class="painel">
+            <div class="painel-cabecalho">
+                <h2> Controle da bomba</h2>
+                <span class="modo-atual">Modo ativo: <strong id="modoAtualTexto">Automático</strong></span>
+            </div>
+
+            <div class="controles">
+                <button class="btn-controle btn-auto" id="btnAutomatico" onclick="definirModo('automatico')">
+                     Automático
+                    <span class="desc">Liga/desliga pelo limiar de 50%</span>
+                </button>
+
+                <button class="btn-controle btn-ligar" id="btnLigar" onclick="definirModo('ligar')">
+                     Ligar bomba
+                    <span class="desc">Assume o controle manual</span>
+                </button>
+
+                <button class="btn-controle btn-desligar" id="btnDesligar" onclick="definirModo('desligar')">
+                     Desligar bomba
+                    <span class="desc">Assume o controle manual</span>
+                </button>
+
+                <button class="btn-controle btn-fuzzy" id="btnFuzzy" onclick="definirModo('fuzzy')">
+                     IA (Fuzzy)
+                    <span class="desc">Decide pelo solo + temperatura</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-cabecalho">
+                <h2> Decisão por IA (lógica fuzzy)</h2>
+                <span class="fuzzy-tag" id="fuzzyTagModo"></span>
+            </div>
+
+            <p class="fuzzy-indisponivel" id="fuzzyIndisponivel">Aguardando leitura válida do sensor de solo.</p>
+
+            <div class="fuzzy-grid" id="fuzzyConteudo" style="display:none;">
+
+                <div class="fuzzy-coluna">
+                    <h3> Pertinência do solo</h3>
+                    <div class="fuzzy-barra">
+                        <div class="fuzzy-barra-rotulo"><span>Seco</span><span id="pSoloSeco">0%</span></div>
+                        <div class="fuzzy-barra-fundo"><div class="fuzzy-barra-preenchimento seco" id="barSoloSeco"></div></div>
+                    </div>
+                    <div class="fuzzy-barra">
+                        <div class="fuzzy-barra-rotulo"><span>Moderado</span><span id="pSoloModerado">0%</span></div>
+                        <div class="fuzzy-barra-fundo"><div class="fuzzy-barra-preenchimento moderado" id="barSoloModerado"></div></div>
+                    </div>
+                    <div class="fuzzy-barra">
+                        <div class="fuzzy-barra-rotulo"><span>Úmido</span><span id="pSoloUmido">0%</span></div>
+                        <div class="fuzzy-barra-fundo"><div class="fuzzy-barra-preenchimento umido" id="barSoloUmido"></div></div>
+                    </div>
+                </div>
+
+                <div class="fuzzy-coluna">
+                    <h3>🌡 Pertinência da temperatura</h3>
+                    <div class="fuzzy-barra">
+                        <div class="fuzzy-barra-rotulo"><span>Baixa</span><span id="pTempBaixa">0%</span></div>
+                        <div class="fuzzy-barra-fundo"><div class="fuzzy-barra-preenchimento baixa" id="barTempBaixa"></div></div>
+                    </div>
+                    <div class="fuzzy-barra">
+                        <div class="fuzzy-barra-rotulo"><span>Média</span><span id="pTempMedia">0%</span></div>
+                        <div class="fuzzy-barra-fundo"><div class="fuzzy-barra-preenchimento media" id="barTempMedia"></div></div>
+                    </div>
+                    <div class="fuzzy-barra">
+                        <div class="fuzzy-barra-rotulo"><span>Alta</span><span id="pTempAlta">0%</span></div>
+                        <div class="fuzzy-barra-fundo"><div class="fuzzy-barra-preenchimento alta" id="barTempAlta"></div></div>
+                    </div>
+                </div>
+
+                <div class="fuzzy-coluna fuzzy-resultado">
+                    <h3> Saída do sistema fuzzy</h3>
+                    <div class="fuzzy-score" id="fuzzyScore">--</div>
+                    <div class="fuzzy-decisao" id="fuzzyDecisaoTexto">--</div>
+                    <div class="fuzzy-barra-fundo fuzzy-score-fundo">
+                        <div class="fuzzy-barra-preenchimento score" id="barFuzzyScore"></div>
+                    </div>
+                    <p class="fuzzy-legenda-escala">
+                        0 = não irrigar &nbsp;•&nbsp; 100 = irrigação intensa
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-cabecalho">
+                <h2> Umidade do solo em tempo real</h2>
+            </div>
+            <div class="grafico-container">
+                <canvas id="graficoSolo"></canvas>
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-cabecalho">
+                <h2> Histórico de leituras</h2>
+            </div>
+
+            <div class="tabela-scroll">
+                <table class="historico">
+                    <thead>
+                        <tr>
+                            <th>Horário</th>
+                            <th>Umidade</th>
+                            <th>Temperatura</th>
+                            <th>Bomba</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoHistorico">
+                        <tr><td colspan="4" class="vazio">Carregando histórico...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="rodape">
+        TerraSense • Irrigação Inteligente para Agricultura de Precisão
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/tema.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

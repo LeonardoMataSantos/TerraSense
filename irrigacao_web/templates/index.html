@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraSense — Irrigação Inteligente para Agricultura de Precisão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+    <script>
+        (function () {
+            var salvo = localStorage.getItem('terrasense-tema');
+            if (salvo) document.documentElement.setAttribute('data-theme', salvo);
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="marca">
+                <img class="selo-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="TerraSense">
+                TerraSense
+            </a>
+
+            <nav class="navbar">
+                <a href="#sobre">Sobre</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#contatos">Contatos</a>
+                <button class="btn-tema" id="btnTema" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+                <a href="{{ url_for('login') }}" class="btn btn-primario">Entrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div>
+                <p class="hero-eyebrow">Agricultura de precisão</p>
+                <h1>Irrigação inteligente, pensada para escalar da estufa ao campo.</h1>
+                <p>
+                    A TerraSense monitora umidade do solo e temperatura em tempo real e decide
+                    sozinha quando irrigar, com uma arquitetura pensada para crescer de um
+                    único ponto de leitura até a cobertura completa de uma fazenda, com controle
+                    remoto disponível a qualquer momento pelo painel.
+                </p>
+                <p class="hero-nota">
+                    Protótipo piloto desenvolvido para o cultivo de soja, com arquitetura
+                    pronta para expandir.
+                </p>
+                <div class="hero-acoes">
+                    <a href="{{ url_for('login') }}" class="btn btn-primario">Entrar no painel</a>
+                    <a href="#como-funciona" class="btn btn-secundario">Como funciona</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <p class="hero-visual-titulo">Monitoramento por zonas</p>
+
+                <div class="zonas">
+                    <div class="zona zona-ok">
+                        <span class="zona-nome">Zona 1</span>
+                        <span class="zona-badge">Umidade ideal</span>
+                        <span class="zona-valor">64%</span>
+                    </div>
+
+                    <div class="zona zona-irrigando">
+                        <span class="zona-nome">Zona 2</span>
+                        <span class="zona-badge">Irrigando</span>
+                        <span class="zona-valor">38%</span>
+                    </div>
+
+                    <div class="zona zona-ok">
+                        <span class="zona-nome">Zona 3</span>
+                        <span class="zona-badge">Umidade ideal</span>
+                        <span class="zona-valor">71%</span>
+                    </div>
+
+                    <div class="zona zona-monitorando">
+                        <span class="zona-nome">Zona 4</span>
+                        <span class="zona-badge">Monitorando</span>
+                        <span class="zona-valor">55%</span>
+                    </div>
+                </div>
+
+                <p class="vasos-legenda">
+                    <span class="icone-sensor"></span>
+                    cada zona é acompanhada de forma independente, em tempo real
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <div class="secao-cabecalho">
+                <p class="secao-titulo">Sobre a TerraSense</p>
+                <h2>Tecnologia de monitoramento pensada para o produtor rural</h2>
+                <p>
+                    A agricultura responde por cerca de 70% de toda a água doce extraída no planeta,
+                    segundo a FAO — boa parte desse volume se perde por manejo inadequado, sobretudo
+                    em pequenas e médias propriedades sem acesso a automação. A TerraSense nasceu como
+                    um protótipo ciberfísico de irrigação, hoje em validação em bancada com parâmetros
+                    definidos para a soja, cultura sensível ao estresse hídrico tanto na seca quanto
+                    na saturação do solo, com uma arquitetura modular que pode ser expandida em trabalhos futuros,
+                    monitorando continuamente as condições do solo e acionando a bomba apenas quando
+                    existe necessidade hídrica real.
+                </p>
+            </div>
+
+            <div class="grid-sobre">
+                <div class="cartao-sobre">
+                    <p class="num">Sensoriamento</p>
+                    <h3>Sensor capacitivo de solo</h3>
+                    <p>Diferente dos sensores resistivos tradicionais, o sensor capacitivo não sofre corrosão por eletrólise, mais durabilidade para uso contínuo a campo, combinado a um sensor de temperatura do ar.</p>
+                </div>
+
+                <div class="cartao-sobre">
+                    <p class="num">Automação</p>
+                    <h3>Decisão em três faixas</h3>
+                    <p>Solo seco (abaixo de 50%) aciona a irrigação; entre 50% e 80% o solo é considerado ideal; acima de 80%, encharcado. A bomba permanece bloqueada nas duas últimas faixas.</p>
+                </div>
+
+                <div class="cartao-sobre">
+                    <p class="num">Inteligência artificial</p>
+                    <h3>IA por lógica fuzzy</h3>
+                    <p>Um modelo fuzzy (Mamdani) cruza umidade do solo e temperatura do ar e calcula um índice de 0 a 100 para decidir entre não irrigar, irrigação parcial ou intensa — alternável a qualquer momento pelo painel, sem sair do modo automático por faixas.</p>
+                </div>
+
+                <div class="cartao-sobre">
+                    <p class="num">Hardware</p>
+                    <h3>Núcleo embarcado ESP32</h3>
+                    <p>Processador dual-core de 32 bits com Wi-Fi nativo, baixo consumo e suporte a modos de suspensão, a base do nó de campo que conecta sensores, atuador e o painel remoto.</p>
+                </div>
+
+                <div class="cartao-sobre">
+                    <p class="num">Controle remoto</p>
+                    <h3>Painel a qualquer hora</h3>
+                    <p>Acesso autenticado ao dashboard para assumir o controle manual da irrigação quando quiser, e voltar ao modo automático com um clique.</p>
+                </div>
+
+                <div class="cartao-sobre">
+                    <p class="num">Viabilidade</p>
+                    <h3>Baixo custo de entrada</h3>
+                    <p>Arquitetura pensada para democratizar a automação entre pequenos e médios produtores, com componentes acessíveis, de cerca de R$ 345 no protótipo.</p>
+                </div>
+            </div>
+
+            <div class="metricas">
+                <p class="metricas-intro">
+                    Protótipo de bancada em validação. Estes são os indicadores medidos no ensaio, não estimativas:
+                </p>
+
+                <div class="metricas-valores">
+                    <div class="metrica">
+                        <div class="metrica-valor">8,5 mL</div>
+                        <div class="metrica-legenda">volume por pulso de irrigação (média de 10 pulsos, medido em balança)</div>
+                    </div>
+
+                    <div class="metrica">
+                        <div class="metrica-valor">2,58 L/min</div>
+                        <div class="metrica-legenda">vazão da bomba, medida em recipiente graduado</div>
+                    </div>
+
+                    <div class="metrica">
+                        <div class="metrica-valor">R² = 0,931</div>
+                        <div class="metrica-legenda">calibração gravimétrica do sensor de solo (1 vaso, 7 pontos)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona">
+        <div class="container">
+            <div class="secao-cabecalho">
+                <p class="secao-titulo">Como funciona</p>
+                <h2>Do sensor no campo até o painel na tela</h2>
+                <p>O fluxo de dados acontece de forma contínua, a cada poucos segundos.</p>
+            </div>
+
+            <div class="fluxo">
+                <div class="fluxo-passo">
+                    <div class="icone"></div>
+                    <h4>1. Leitura</h4>
+                    <p>O dispositivo lê a umidade do solo e a temperatura do ar na área monitorada.</p>
+                </div>
+
+                <div class="fluxo-passo">
+                    <div class="icone"></div>
+                    <h4>2. Decisão</h4>
+                    <p>Compara com o limiar configurado (modo automático) ou segue o comando manual recebido do painel.</p>
+                </div>
+
+                <div class="fluxo-passo">
+                    <div class="icone"></div>
+                    <h4>3. Envio</h4>
+                    <p>Os dados seguem por Wi-Fi até o servidor, que também responde com o modo de operação atual.</p>
+                </div>
+
+                <div class="fluxo-passo">
+                    <div class="icone"></div>
+                    <h4>4. Painel</h4>
+                    <p>O dashboard exibe os valores em tempo real, o histórico e o controle manual da irrigação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatos" class="secao-contatos">
+        <div class="container">
+            <div class="secao-cabecalho">
+                <p class="secao-titulo">Contatos</p>
+                <h2>Fale com a gente para orçamento e compra</h2>
+                <p>Chame no WhatsApp ou mande um e-mail. Respondemos com o orçamento do kit ideal para sua área.</p>
+            </div>
+
+            <div class="grid-contatos">
+                <a href="https://wa.me/5511000000000" target="_blank" rel="noopener" class="cartao-contato">
+                    <div class="icone">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p>11 00000-0000</p>
+                </a>
+
+                <a href="mailto:contato@terrasense.com" class="cartao-contato">
+                    <div class="icone">✉️</div>
+                    <h3>E-mail</h3>
+                    <p>contato@terrasense.com</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="rodape">
+        TerraSense • Irrigação Inteligente para Agricultura de Precisão
+    </div>
+
+    <script src="{{ url_for('static', filename='js/tema.js') }}"></script>
+
+</body>
+</html>

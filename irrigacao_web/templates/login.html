@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar — TerraSense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+    <script>
+        (function () {
+            var salvo = localStorage.getItem('terrasense-tema');
+            if (salvo) document.documentElement.setAttribute('data-theme', salvo);
+        })();
+    </script>
+</head>
+<body>
+
+    <button class="btn-tema btn-tema-flutuante" id="btnTema" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+
+    <div class="tela-login">
+        <div class="cartao-login">
+            <img class="selo-logo selo-logo-grande" src="{{ url_for('static', filename='img/logo.png') }}" alt="TerraSense">
+            <h1>Entrar no painel</h1>
+            <p class="sub">Acesse com a conta de administrador para ver os indicadores e controlar a bomba.</p>
+
+            {% if erro %}
+                <div class="erro-login">{{ erro }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="campo">
+                    <label for="usuario">Usuário</label>
+                    <input type="text" id="usuario" name="usuario" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primario">Entrar</button>
+            </form>
+
+            <a href="{{ url_for('home') }}" class="voltar-link">← Voltar para a apresentação</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/tema.js') }}"></script>
+
+</body>
+</html>
